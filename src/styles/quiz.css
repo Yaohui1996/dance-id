@@ -1,185 +1,253 @@
 /* ============================================================
-   答题页 Quiz
+   答题页 Quiz：白色题卡 + 紫色错位底衬 + 笑脸贴纸
    ============================================================ */
 
 .quiz-screen {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  padding-top: 2px;
 }
 
-.quiz-head {
+.quiz-stage {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 20px;
-  padding-bottom: 14px;
+  padding-top: 30px;
+  padding-bottom: 40px;
 }
 
-.quiz-counter {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-family: var(--font-display);
+.q-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
 }
 
-.quiz-counter-now {
-  font-size: 1.8rem;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--acid);
+/* 背后错位旋转的紫色底衬 */
+.q-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-lg);
+  border: 3px solid var(--ink);
+  background-color: var(--violet);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.4px, transparent 1.5px);
+  background-size: 12px 12px;
+  transform: rotate(-3.2deg);
 }
 
-.quiz-counter-total {
-  font-size: 0.84rem;
-  letter-spacing: 0.04em;
-  color: var(--faint);
+.q-frame.next {
+  animation: frameInNext 0.36s var(--ease) both;
 }
 
-/* ---------- 进度条 ---------- */
-
-.progress {
-  display: flex;
-  gap: 6px;
-  margin-bottom: clamp(22px, 4.4vh, 44px);
+.q-frame.prev {
+  animation: frameInPrev 0.36s var(--ease) both;
 }
 
-.seg {
-  flex: 1;
-  height: 6px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
-  transition:
-    background 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-.seg.is-done {
-  background: var(--acid);
-}
-
-.seg.is-current {
-  background: var(--coral);
-  box-shadow: 0 0 14px rgba(255, 90, 69, 0.75);
-  animation: segPulse 1.6s ease-in-out infinite;
-}
-
-@keyframes segPulse {
-  0%,
-  100% {
+@keyframes frameInNext {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+  to {
     opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
+    transform: none;
   }
 }
 
-/* ---------- 题卡 ---------- */
-
-.quiz-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 36px;
+@keyframes frameInPrev {
+  from {
+    opacity: 0.3;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .q-card {
   position: relative;
-  padding: clamp(22px, 4.2vw, 44px);
-  border-radius: 32px;
-  border: 1px solid var(--line-strong);
-  background: linear-gradient(180deg, #1b1b26 0%, #14141c 100%);
-  box-shadow:
-    0 34px 90px -34px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 32px 40px 36px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-lg);
+  box-shadow: 7px 7px 0 var(--ink);
 }
 
-.q-card.next {
-  animation: cardInNext 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* 角落贴纸 */
+
+.q-smiley {
+  position: absolute;
+  z-index: 3;
+  top: -28px;
+  right: -22px;
+  width: 84px;
+  height: 84px;
+  rotate: 8deg;
+  filter: drop-shadow(3px 4px 0 rgba(16, 14, 20, 0.26));
+  pointer-events: none;
 }
 
-.q-card.prev {
-  animation: cardInPrev 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.q-stars {
+  position: absolute;
+  z-index: 3;
+  left: -34px;
+  bottom: -26px;
+  width: 92px;
+  height: 86px;
+  pointer-events: none;
 }
 
-@keyframes cardInNext {
-  from {
-    opacity: 0;
-    transform: translateX(36px) rotate(0.5deg) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.q-star-big {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 62px;
+  height: 62px;
+  rotate: -8deg;
 }
 
-@keyframes cardInPrev {
-  from {
-    opacity: 0;
-    transform: translateX(-36px) rotate(-0.5deg) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.q-star-small {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  rotate: 10deg;
 }
-
-/* ---------- 选中后的吐槽贴纸 ---------- */
 
 .quip {
   position: absolute;
-  top: -20px;
-  right: 22px;
-  z-index: 3;
+  z-index: 4;
+  top: -22px;
+  left: 26px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - 110px);
   padding: 9px 18px;
   border-radius: 999px;
-  border: 2px solid var(--ink);
-  background: var(--acid);
-  color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 900;
+  border: 2.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 15px;
+  font-weight: 800;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
-  animation: quipPop 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 rgba(16, 14, 20, 0.22);
+  animation: quipPop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 
-.quip-spark {
-  font-size: 0.76rem;
+.quip span {
+  font-size: 12px;
+  flex: none;
 }
 
 @keyframes quipPop {
   from {
     opacity: 0;
-    transform: scale(0.5) rotate(-10deg) translateY(12px);
+    transform: scale(0.5) translateY(10px);
   }
   to {
     opacity: 1;
-    transform: scale(1) rotate(2.5deg) translateY(0);
+    transform: none;
   }
 }
 
-/* ---------- 题干 & 选项 ---------- */
+/* 顶部：题号 + 场景标签 */
 
-.q-meta {
+.q-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: clamp(16px, 2.6vw, 24px);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 16px;
 }
 
+.q-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  line-height: 1;
+  transform: skewX(-8deg);
+}
+
+.q-num b {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.q-num span {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--muted-ink);
+}
+
+.q-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-left: auto;
+}
+
+/* 进度格 */
+
+.q-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.q-seg {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--lilac);
+  transition: background 0.3s ease;
+}
+
+.q-seg.is-done {
+  background: var(--violet);
+}
+
+.q-seg.is-current {
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--ink);
+  animation: segBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes segBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* 题干与选项 */
+
 .q-text {
-  margin-bottom: clamp(20px, 3vw, 30px);
-  font-size: clamp(1.28rem, 2.8vw, 1.8rem);
+  margin-bottom: 22px;
+  font-size: clamp(21px, 2.5vw, 27px);
   font-weight: 800;
-  line-height: 1.55;
+  line-height: 1.52;
   letter-spacing: 0.01em;
+  color: var(--ink);
   text-wrap: pretty;
+}
+
+.q-text:focus {
+  outline: none;
 }
 
 .options {
@@ -189,144 +257,29 @@
 }
 
 .option {
-  --accent: var(--acid);
   display: flex;
   align-items: center;
   gap: 14px;
   width: 100%;
-  padding: 13px 16px 13px 14px;
-  border-radius: 20px;
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.035);
+  min-height: 60px;
+  padding: 10px 18px 10px 14px;
   text-align: left;
-  animation: optionIn 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i) * 55ms + 120ms);
-  transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    background 0.18s ease,
-    box-shadow 0.18s ease,
-    opacity 0.25s ease,
-    filter 0.25s ease;
-}
-
-.option-0 {
-  --accent: var(--acid);
-}
-
-.option-1 {
-  --accent: var(--sky);
-}
-
-.option-2 {
-  --accent: var(--violet);
-}
-
-.option-3 {
-  --accent: var(--coral);
-}
-
-.option-letter {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--accent);
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 900;
+  animation: optionIn 0.38s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 55ms + 90ms);
   transition:
-    transform 0.18s ease,
-    background 0.18s ease,
-    color 0.18s ease;
-}
-
-.option-text {
-  flex: 1;
-  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-  font-weight: 600;
-  line-height: 1.62;
-  color: rgba(255, 244, 226, 0.92);
-  transition: color 0.18s ease;
-}
-
-.option-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  color: var(--muted);
-  opacity: 0;
-  transform: translateX(-6px);
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease,
-    color 0.18s ease;
-}
-
-.option:hover:not(:disabled),
-.option:focus-visible {
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -16px var(--accent);
-}
-
-.option:hover:not(:disabled) .option-arrow {
-  opacity: 1;
-  transform: none;
-  color: var(--accent);
-}
-
-.option:hover:not(:disabled) .option-letter {
-  transform: rotate(-6deg) scale(1.06);
-}
-
-.option:active:not(:disabled) {
-  transform: translateY(0) scale(0.995);
-}
-
-.option:disabled {
-  cursor: default;
-}
-
-.option.is-selected {
-  background: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-2px) scale(1.008);
-  box-shadow: 0 16px 40px -14px var(--accent);
-}
-
-.option.is-selected .option-text {
-  color: var(--ink);
-  font-weight: 800;
-}
-
-.option.is-selected .option-letter {
-  background: var(--ink);
-  color: var(--accent);
-  transform: rotate(-6deg);
-}
-
-.option.is-selected .option-arrow {
-  opacity: 1;
-  transform: none;
-  color: var(--ink);
-}
-
-.option.is-dimmed {
-  opacity: 0.32;
-  filter: saturate(0.5);
+    transform 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    background 0.15s ease;
 }
 
 @keyframes optionIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -334,14 +287,99 @@
   }
 }
 
-/* ---------- 底部操作 ---------- */
+.option-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--violet-soft);
+  font-family: var(--font-latin);
+  font-size: 13px;
+  color: var(--ink);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s var(--ease);
+}
+
+.option-text {
+  flex: 1;
+  font-size: clamp(15px, 1.5vw, 17px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.option-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.option:hover:not(:disabled),
+.option:focus-visible {
+  background: var(--violet-pale);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.option:hover:not(:disabled) .option-letter {
+  background: var(--yellow);
+  transform: rotate(-6deg);
+}
+
+.option:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.is-selected,
+.option.is-selected:hover:not(:disabled) {
+  background: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.option.is-selected .option-letter {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  transform: rotate(-6deg);
+}
+
+.option.is-selected .option-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.option.is-dimmed {
+  opacity: 0.42;
+}
+
+/* 底部操作 */
 
 .quiz-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 20px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 22px;
   padding: 0 4px;
 }
 
@@ -350,71 +388,132 @@
   align-items: center;
   gap: 6px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid transparent;
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 700;
+  border: 2px solid transparent;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
   transition:
-    color 0.18s ease,
-    border-color 0.18s ease,
-    background 0.18s ease,
-    opacity 0.18s ease;
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.back-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .back-btn:hover:not(:disabled) {
-  color: var(--cream);
-  border-color: var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--white);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
 }
 
 .back-btn:disabled {
-  opacity: 0.32;
+  opacity: 0.35;
   cursor: default;
 }
 
-.quiz-hint {
-  display: inline-flex;
+.quiz-foot-right {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
-  color: rgba(255, 244, 226, 0.45);
+  gap: 10px;
 }
 
-.quiz-hint kbd {
+.quiz-keys {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.quiz-keys kbd {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 5px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  font-family: var(--font-display);
-  font-size: 0.58rem;
-  color: var(--muted);
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  font-family: var(--font-latin);
+  font-size: 10px;
+  color: var(--ink);
 }
 
-@media (max-width: 560px) {
-  .quiz-head {
-    padding-top: 16px;
+.quiz-hint {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(16, 14, 20, 0.62);
+}
+
+@media (max-width: 720px) {
+  .quiz-stage {
+    padding-top: 24px;
+    padding-bottom: 30px;
   }
 
-  .quiz-counter-now {
-    font-size: 1.5rem;
+  .q-frame::before {
+    border-radius: 22px;
+    transform: rotate(-2.4deg);
   }
 
   .q-card {
-    padding: 24px 16px 18px;
-    border-radius: 26px;
+    padding: 26px 18px 22px;
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .q-smiley {
+    top: -22px;
+    right: -8px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .q-stars {
+    left: -8px;
+    bottom: -20px;
+    width: 66px;
+    height: 62px;
+  }
+
+  .q-star-big {
+    width: 44px;
+    height: 44px;
+  }
+
+  .q-star-small {
+    width: 22px;
+    height: 22px;
   }
 
   .quip {
-    top: -17px;
-    right: 12px;
-    padding: 8px 14px;
-    font-size: 0.84rem;
+    top: -19px;
+    left: 10px;
+    max-width: calc(100% - 74px);
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  .q-num b {
+    font-size: 30px;
+  }
+
+  .q-num span {
+    font-size: 14px;
+  }
+
+  .q-chips {
+    gap: 6px;
+  }
+
+  .q-text {
+    margin-bottom: 18px;
+    font-size: 20px;
   }
 
   .options {
@@ -422,23 +521,35 @@
   }
 
   .option {
+    min-height: 56px;
+    padding: 10px 12px 10px 11px;
     gap: 11px;
-    padding: 12px 12px 12px 11px;
-    border-radius: 18px;
+    border-radius: 13px;
   }
 
   .option-letter {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    font-size: 0.9rem;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
 
-  .option-arrow {
+  .option-text {
+    font-size: 15px;
+  }
+
+  .quiz-keys {
     display: none;
   }
 
   .quiz-hint {
-    display: none;
+    font-size: 12.5px;
+  }
+
+  .back-btn {
+    padding: 0 10px;
+  }
+
+  .quiz-foot {
+    margin-top: 18px;
   }
 }

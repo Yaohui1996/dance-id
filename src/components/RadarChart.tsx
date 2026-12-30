@@ -3,7 +3,6 @@ import type { Dim } from '../data/types';
 
 interface RadarChartProps {
   values: Record<Dim, number>;
-  color: string;
 }
 
 const CX = 210;
@@ -26,9 +25,9 @@ const polygonPoints = (ratios: number[]) =>
     })
     .join(' ');
 
-export default function RadarChart({ values, color }: RadarChartProps) {
+export default function RadarChart({ values }: RadarChartProps) {
   // 0 分时留一点最小半径，避免六个点全部缩在圆心
-  const ratios = DIM_ORDER.map((d) => Math.max(0.06, Math.min(100, values[d]) / 100));
+  const ratios = DIM_ORDER.map((d) => Math.max(0.07, Math.min(100, values[d]) / 100));
 
   return (
     <svg className="radar" viewBox="0 0 420 352" role="img" aria-label="舞魂六维雷达图">
@@ -45,15 +44,7 @@ export default function RadarChart({ values, color }: RadarChartProps) {
         return <line key={d} x1={CX} y1={CY} x2={p.x} y2={p.y} className="radar-spoke" />;
       })}
 
-      <polygon
-        points={polygonPoints(ratios)}
-        fill={color}
-        fillOpacity="0.24"
-        stroke={color}
-        strokeWidth="2.6"
-        strokeLinejoin="round"
-        className="radar-shape"
-      />
+      <polygon points={polygonPoints(ratios)} className="radar-shape" />
 
       {DIM_ORDER.map((d, i) => {
         const p = point(i, ratios[i]);
@@ -62,12 +53,9 @@ export default function RadarChart({ values, color }: RadarChartProps) {
             key={d}
             cx={p.x}
             cy={p.y}
-            r="4.4"
-            fill={color}
-            stroke="#0c0c11"
-            strokeWidth="2"
+            r="5.4"
             className="radar-dot"
-            style={{ animationDelay: `${0.3 + i * 0.05}s` }}
+            style={{ animationDelay: `${0.32 + i * 0.05}s` }}
           />
         );
       })}
@@ -83,7 +71,7 @@ export default function RadarChart({ values, color }: RadarChartProps) {
             <text x={p.x} y={p.y + nameDy} textAnchor={anchor} className="radar-name">
               {DIMS[d].name}
             </text>
-            <text x={p.x} y={p.y + nameDy + 19} textAnchor={anchor} className="radar-val" fill={DIMS[d].color}>
+            <text x={p.x} y={p.y + nameDy + 20} textAnchor={anchor} className="radar-val">
               {values[d]}
             </text>
           </g>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Sparkle4 } from './Doodles';
 
 const LINES = [
   '正在读取你的舞魂基因…',
@@ -30,16 +31,21 @@ export default function Reveal({ leaving, onSkip }: RevealProps) {
       aria-live="polite"
       onClick={onSkip}
     >
-      <div className="reveal-disc" aria-hidden="true">
-        <span>舞</span>
+      <Sparkle4 className="reveal-spark reveal-spark-1" />
+      <Sparkle4 className="reveal-spark reveal-spark-2" fill="var(--violet)" />
+      <Sparkle4 className="reveal-spark reveal-spark-3" fill="var(--white)" />
+      <div className="reveal-inner">
+        <div className="reveal-disc" aria-hidden="true">
+          <span>舞</span>
+        </div>
+        <p className="reveal-line" key={idx}>
+          {LINES[idx]}
+        </p>
+        <div className="reveal-bar" aria-hidden="true">
+          <i style={{ width: `${((idx + 1) / LINES.length) * 100}%` }} />
+        </div>
+        <span className="reveal-skip">点击任意处跳过</span>
       </div>
-      <p className="reveal-line" key={idx}>
-        {LINES[idx]}
-      </p>
-      <div className="reveal-bar" aria-hidden="true">
-        <i style={{ width: `${((idx + 1) / LINES.length) * 100}%` }} />
-      </div>
-      <span className="reveal-skip">点击任意处跳过</span>
     </div>
   );
 }
