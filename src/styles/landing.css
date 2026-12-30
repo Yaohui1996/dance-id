@@ -1,0 +1,785 @@
+/* ============================================================
+   首页 Landing
+   ============================================================ */
+
+.landing {
+  position: relative;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 255, 62, 0.35);
+  background: rgba(216, 255, 62, 0.07);
+  color: var(--acid);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.eyebrow-star {
+  font-size: 0.76rem;
+}
+
+.hero-title {
+  margin-bottom: 24px;
+  font-size: clamp(2.55rem, 5.6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.45);
+}
+
+.mark {
+  display: inline-block;
+  margin: 0 0.04em;
+  padding: 0 0.14em;
+  border-radius: 0.16em;
+  color: var(--ink);
+  line-height: 1.08;
+}
+
+.mark-acid {
+  background: var(--acid);
+  rotate: -2deg;
+  box-shadow: 0.07em 0.07em 0 rgba(0, 0, 0, 0.45);
+}
+
+.mark-coral {
+  background: var(--coral);
+  color: #fff7ec;
+  rotate: 1.5deg;
+  box-shadow: 0.07em 0.07em 0 rgba(0, 0, 0, 0.45);
+}
+
+.hero-lead {
+  max-width: 33em;
+  margin-bottom: 30px;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.9;
+  color: rgba(255, 244, 226, 0.8);
+}
+
+.hero-lead b {
+  color: var(--cream);
+  font-weight: 800;
+  border-bottom: 2px solid rgba(216, 255, 62, 0.55);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.hero-facts b {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--acid);
+}
+
+/* ---------- Hero 视觉：唱片 + 贴纸 + 入场券 ---------- */
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 500px;
+}
+
+.disc {
+  position: relative;
+  width: min(372px, 80%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, #1d1d28 0 4px, #111117 4px 10px);
+  box-shadow:
+    0 44px 90px -32px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 70px rgba(0, 0, 0, 0.65);
+  animation: spin 42s linear infinite;
+}
+
+.disc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.disc-rim {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 2;
+}
+
+.disc-groove {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+}
+
+.disc-groove-2 {
+  stroke-dasharray: 3 6;
+}
+
+.disc-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.68px;
+  fill: var(--cream);
+}
+
+.disc-label {
+  fill: var(--acid);
+}
+
+.disc-label-ring {
+  fill: none;
+  stroke: rgba(12, 12, 17, 0.35);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+.disc-char {
+  font-family: var(--font-body);
+  font-size: 42px;
+  font-weight: 900;
+  fill: var(--ink);
+}
+
+.disc-sub {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  fill: var(--ink);
+}
+
+.sticker {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(12, 12, 17, 0.85);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.42);
+  animation: floaty 5.2s ease-in-out infinite;
+}
+
+.sticker-1 {
+  top: 4%;
+  left: 1%;
+  background: var(--acid);
+  rotate: -8deg;
+}
+
+.sticker-2 {
+  top: 12%;
+  right: 0;
+  background: var(--sky);
+  rotate: 6deg;
+  animation-delay: -1.4s;
+}
+
+.sticker-3 {
+  top: 45%;
+  left: -3%;
+  background: var(--pink);
+  rotate: 5deg;
+  animation-delay: -2.6s;
+}
+
+.sticker-4 {
+  top: 52%;
+  right: -2%;
+  background: var(--coral);
+  color: #fff7ec;
+  rotate: -6deg;
+  animation-delay: -3.4s;
+}
+
+.ticket-wrap {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  z-index: 3;
+  width: min(286px, 82%);
+  translate: -50% 0;
+  rotate: -3deg;
+}
+
+.ticket {
+  position: relative;
+  width: 100%;
+  padding: 13px 20px 15px;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.42);
+  animation: floaty 6s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed rgba(12, 12, 17, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(12, 12, 17, 0.55);
+}
+
+.ticket-main {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.ticket-sub {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  color: rgba(12, 12, 17, 0.58);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket-hole {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.ticket-hole-l {
+  left: -8px;
+}
+
+.ticket-hole-r {
+  right: -8px;
+}
+
+/* ---------- 滚动字幕 ---------- */
+
+.marquee {
+  position: relative;
+  margin: 30px 0 8px;
+  padding: 15px 0;
+  overflow: hidden;
+  background: var(--acid);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  rotate: -1.6deg;
+  scale: 1.03;
+  box-shadow: 0 16px 50px -12px rgba(216, 255, 62, 0.28);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.16rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.marquee-item i {
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+.marquee-cn {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- 通用区块标题 ---------- */
+
+.how,
+.preview,
+.lineup {
+  padding-top: 88px;
+}
+
+.section-head {
+  margin-bottom: 30px;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--acid);
+}
+
+.section-head h2 {
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.section-desc {
+  max-width: 36em;
+  margin-top: 10px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+/* ---------- 三步说明 ---------- */
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.how-card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 24px 28px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #191923, #13131a);
+  transition:
+    translate 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.how-card::after {
+  content: '';
+  position: absolute;
+  right: -34px;
+  bottom: -44px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--acid);
+  opacity: 0.07;
+  transition: opacity 0.22s ease;
+}
+
+.how-card:hover {
+  translate: 0 -4px;
+  border-color: rgba(216, 255, 62, 0.4);
+}
+
+.how-card:hover::after {
+  opacity: 0.15;
+}
+
+.how-no {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--acid);
+}
+
+@supports not (-webkit-text-stroke: 1px #000) {
+  .how-no {
+    color: var(--acid);
+  }
+}
+
+.how-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.how-card p {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: rgba(255, 244, 226, 0.72);
+}
+
+/* ---------- 样题预览 ---------- */
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sample-card {
+  padding: 24px 24px 20px;
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.38);
+  rotate: -0.8deg;
+  transition:
+    rotate 0.25s ease,
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.sample-card:nth-child(2) {
+  rotate: 1deg;
+}
+
+.sample-card:hover {
+  rotate: 0deg;
+  translate: 0 -5px;
+  box-shadow: 9px 12px 0 rgba(0, 0, 0, 0.4);
+}
+
+.sample-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sample-card .chip-scene {
+  background: var(--ink);
+  color: var(--acid);
+  border-color: var(--ink);
+}
+
+.sample-tag {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: rgba(12, 12, 17, 0.48);
+  white-space: nowrap;
+}
+
+.sample-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.sample-options li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px dashed rgba(12, 12, 17, 0.18);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(12, 12, 17, 0.84);
+}
+
+.sample-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.sample-foot {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1.5px solid rgba(12, 12, 17, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(12, 12, 17, 0.62);
+}
+
+/* ---------- 10 种舞魂图鉴 ---------- */
+
+.lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 12px;
+}
+
+.lineup-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.028);
+  transition:
+    translate 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.lineup-item:hover {
+  translate: 0 -3px;
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lineup-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 900;
+  rotate: -5deg;
+}
+
+.lineup-item:nth-child(even) .lineup-no {
+  rotate: 4deg;
+}
+
+.lineup-info {
+  min-width: 0;
+}
+
+.lineup-info b {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.lineup-info span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---------- 页脚 ---------- */
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 28px;
+  margin-top: 92px;
+  padding-top: 28px;
+  padding-bottom: 46px;
+  border-top: 1px solid var(--line);
+}
+
+.foot-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.site-foot p {
+  max-width: 560px;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--faint);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 44px;
+  }
+
+  .hero-visual {
+    height: 440px;
+  }
+
+  .disc {
+    width: min(320px, 70%);
+  }
+
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .preview-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sample-card,
+  .sample-card:nth-child(2) {
+    rotate: 0deg;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 16px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-visual {
+    height: 388px;
+    margin-top: 4px;
+  }
+
+  .disc {
+    width: 246px;
+  }
+
+  .sticker {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+  }
+
+  .sticker-2 {
+    top: 9%;
+  }
+
+  .ticket-wrap {
+    width: 250px;
+  }
+
+  .ticket {
+    padding: 11px 18px 13px;
+  }
+
+  .ticket-main {
+    font-size: 1.08rem;
+  }
+
+  .marquee-item {
+    font-size: 1rem;
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .marquee-cn {
+    font-size: 0.94rem;
+  }
+
+  .how,
+  .preview,
+  .lineup {
+    padding-top: 66px;
+  }
+
+  .lineup-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .lineup-item {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+
+  .lineup-no {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 0.56rem;
+  }
+
+  .lineup-info b {
+    font-size: 0.82rem;
+  }
+
+  .site-foot {
+    margin-top: 68px;
+  }
+}
